@@ -2,18 +2,20 @@
 
 Estas reglas son obligatorias para cualquier agente que trabaje en este repositorio.
 
-### Gestor de paquetes: siempre pnpm
+### Gestor de paquetes: siempre Bun
 
-- Usar **siempre `pnpm`**. **Nunca `npm`** (ni `npx`, ni `yarn`, ni `bun`), ni siquiera para un comando puntual como consultar versiones (`pnpm view`, `pnpm outdated`).
-- Instalar dependencias: `pnpm add <paquete>` / `pnpm add -D <paquete>`.
-- Ejecutar binarios: `pnpm astro ...` o `pnpm exec ...` (en lugar de `npx`).
-- El único lockfile es `pnpm-lock.yaml`. No crear ni commitear `package-lock.json` ni `yarn.lock`.
+- Usar **siempre [`bun`](https://bun.com)**. **Nunca `npm`** (ni `npx`, ni `yarn`, ni `pnpm`), ni siquiera para un comando puntual como consultar versiones (`bun info <paquete>`, `bun outdated`).
+- Instalar dependencias: `bun add <paquete>` / `bun add -d <paquete>`.
+- Ejecutar binarios: `bun astro ...` o `bunx <binario>` (en lugar de `npx`).
+- El único lockfile es `bun.lock`. No crear ni commitear `package-lock.json`, `yarn.lock` ni `pnpm-lock.yaml`.
+- Los scripts de instalación solo corren para los paquetes de `trustedDependencies` en `package.json` (`esbuild` y `sharp`). Si una dependencia nueva los necesita, agregarla con `bun pm trust <paquete>`.
+- La versión de Bun está fijada en `packageManager` (`package.json`) y en `package-manager` del workflow de deploy: al actualizarla, cambiar las dos.
 
 ### Stack
 
 - Astro (última versión estable) con TypeScript en modo `strict`.
-- `pnpm build` corre `astro check` antes de compilar: el build falla si hay errores de tipos.
-- Mantener las dependencias al día (`pnpm outdated`) respetando los `peerDependencies`: por ejemplo, `@astrojs/check` todavía exige TypeScript `^5 || ^6`.
+- `bun run build` corre `astro check` antes de compilar: el build falla si hay errores de tipos.
+- Mantener las dependencias al día (`bun outdated`) respetando los `peerDependencies`: por ejemplo, `@astrojs/check` todavía exige TypeScript `^5 || ^6`.
 
 ### Documentación actualizada: Context7
 
@@ -25,7 +27,7 @@ Estas reglas son obligatorias para cualquier agente que trabaje en este reposito
 - Formato: `tipo(ámbito): descripción` siguiendo [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
 - Tipos: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - La descripción y el cuerpo van **en español**, en minúscula, en modo imperativo y sin punto final.
-- Un commit por unidad lógica, en un orden en el que cada commit compile (`pnpm build`).
+- Un commit por unidad lógica, en un orden en el que cada commit compile (`bun run build`).
 
 ### Publicación
 
@@ -35,7 +37,7 @@ Estas reglas son obligatorias para cualquier agente que trabaje en este reposito
 ## Development
 
 ```
-pnpm dev        # http://localhost:4321
-pnpm check      # chequeo de tipos
-pnpm build      # astro check + build en dist/
+bun run dev     # http://localhost:4321
+bun run check   # chequeo de tipos
+bun run build   # astro check + build en dist/
 ```

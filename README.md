@@ -10,7 +10,7 @@
   <a href="https://astro.build"><img src="https://astro.badg.es/v2/built-with-astro/tiny.svg" alt="Built with Astro" /></a>
   <a href="https://github.com/Bernard2806/Perfil/actions/workflows/deploy.yml"><img src="https://github.com/Bernard2806/Perfil/actions/workflows/deploy.yml/badge.svg" alt="Deploy" /></a>
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript estricto" />
-  <img src="https://img.shields.io/badge/gestor_de_paquetes-pnpm-F69220?logo=pnpm&logoColor=white" alt="pnpm" />
+  <img src="https://img.shields.io/badge/gestor_de_paquetes-Bun-000000?logo=bun&logoColor=white" alt="Bun" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-02f969" alt="Licencia MIT" /></a>
 </p>
 
@@ -57,7 +57,7 @@ para ver quién soy, qué hice y cómo contactarme.
 - Canvas 2D, CSS y custom elements: los efectos, sin librerías de animación.
 - [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) y [JetBrains Mono](https://www.jetbrains.com/lp/mono/): las fuentes, servidas desde el sitio.
 - [sharp](https://sharp.pixelplumbing.com): optimiza la foto al compilar.
-- [pnpm](https://pnpm.io): el gestor de paquetes.
+- [Bun](https://bun.com): el gestor de paquetes.
 
 El sitio se publica automáticamente en **GitHub Pages** con cada push a `main`.
 
@@ -86,24 +86,24 @@ y el horario del estado en `src/data/horario.ts`.
 
 ## 🛠️ Desarrollo local
 
-Requisitos: [Node.js](https://nodejs.org) 24+ y [pnpm](https://pnpm.io).
+Requisitos: [Node.js](https://nodejs.org) 24+ y [Bun](https://bun.com) 1.4+.
 
 ```bash
-pnpm install   # Instalar dependencias
-pnpm dev       # Servidor local en http://localhost:4321/
-pnpm build     # Chequear tipos y generar el sitio en ./dist
-pnpm preview   # Previsualizar el build
+bun install     # Instalar dependencias
+bun run dev     # Servidor local en http://localhost:4321/
+bun run build   # Chequear tipos y generar el sitio en ./dist
+bun run preview # Previsualizar el build
 ```
 
 | Comando | Para qué sirve |
 | --- | --- |
-| `pnpm install` | Instala las dependencias. |
-| `pnpm dev` | Levanta el servidor de desarrollo. |
-| `pnpm check` | Chequea los tipos con `astro check`. |
-| `pnpm build` | Chequea los tipos y compila el sitio para producción. |
-| `pnpm preview` | Previsualiza el sitio compilado. |
+| `bun install` | Instala las dependencias. |
+| `bun run dev` | Levanta el servidor de desarrollo. |
+| `bun run check` | Chequea los tipos con `astro check`. |
+| `bun run build` | Chequea los tipos y compila el sitio para producción. |
+| `bun run preview` | Previsualiza el sitio compilado. |
 
-> ⚠️ Antes de subir cambios, **siempre** corré `pnpm build` y confirmá que no haya errores.
+> ⚠️ Antes de subir cambios, **siempre** corré `bun run build` y confirmá que no haya errores.
 > Los commits siguen **Conventional Commits en español** (ver [`AGENTS.md`](AGENTS.md)).
 
 ## 💬 Contacto
