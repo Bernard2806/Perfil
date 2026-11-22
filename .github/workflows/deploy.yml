@@ -28,11 +28,13 @@ jobs:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
 
-      # Detecta pnpm por el lockfile y toma la versión de `packageManager`
-      # en package.json, así el build usa la misma versión que en local.
+      # Sin `package-manager`, la action detecta Bun por `bun.lock` pero
+      # instala la última versión: se fija la misma que `packageManager` en
+      # package.json para que el build use la versión de local.
       - name: Install, build, and upload your site
         uses: withastro/action@v6
         with:
+          package-manager: bun@1.4.5
           node-version: 24
         env:
           PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
