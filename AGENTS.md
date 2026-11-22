@@ -2,12 +2,12 @@
 
 Estas reglas son obligatorias para cualquier agente que trabaje en este repositorio.
 
-### Gestor de paquetes: siempre Bun
+### Gestor de paquetes: solo Bun
 
-- Usar **siempre [`bun`](https://bun.com)**. **Nunca `npm`** (ni `npx`, ni `yarn`, ni `pnpm`), ni siquiera para un comando puntual como consultar versiones (`bun info <paquete>`, `bun outdated`).
+- Usar **solo [`bun`](https://bun.com)** para todo, incluso para un comando puntual como consultar versiones (`bun info <paquete>`, `bun outdated`).
 - Instalar dependencias: `bun add <paquete>` / `bun add -d <paquete>`.
-- Ejecutar binarios: `bun astro ...` o `bunx <binario>` (en lugar de `npx`).
-- El único lockfile es `bun.lock`. No crear ni commitear `package-lock.json`, `yarn.lock` ni `pnpm-lock.yaml`.
+- Ejecutar binarios: `bun astro ...` o `bunx <binario>`.
+- El único lockfile es `bun.lock`: no crear ni commitear otro.
 - Los scripts de instalación solo corren para los paquetes de `trustedDependencies` en `package.json` (`esbuild` y `sharp`). Si una dependencia nueva los necesita, agregarla con `bun pm trust <paquete>`.
 - La versión de Bun está fijada en `packageManager` (`package.json`) y en `package-manager` del workflow de deploy: al actualizarla, cambiar las dos.
 
